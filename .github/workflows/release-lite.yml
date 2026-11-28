@@ -93,12 +93,12 @@ jobs:
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "Building ${VERSION} for ${{ matrix.goos }}/${{ matrix.goarch }}"
 
-      - name: Pre-build gojieba cgo deps
+      - name: Bundle cppjieba into gojieba (deps/update.sh)
         run: |
           GOJIEBA_DIR="$(go env GOMODCACHE)/github.com/yanyiwu/gojieba@v1.4.7"
-          if [ -d "$GOJIEBA_DIR" ]; then
+          if [ ! -f "$GOJIEBA_DIR/deps/cppjieba/dict/jieba.dict.utf8" ]; then
             chmod -R u+w "$GOJIEBA_DIR"
-            (cd "$GOJIEBA_DIR" && bash deps/build.sh) || true
+            (cd "$GOJIEBA_DIR/deps" && bash update.sh v5.3.0)
           fi
 
       - name: Build
