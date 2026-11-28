@@ -1,5 +1,5 @@
 ; Based on the Wails v2.12.0 default installer (MIT).
-; See licenses/Wails-MIT.txt. Local change: install the notice/source bundle.
+; See licenses/Wails-MIT.txt. Local changes: install notices, source and Jieba dictionaries.
 Unicode true
 
 ####
@@ -95,6 +95,8 @@ Section
     File "..\..\..\..\..\THIRD_PARTY_NOTICES.md"
     SetOutPath "$INSTDIR\licenses"
     File /r "..\..\..\..\..\licenses\*"
+    SetOutPath "$INSTDIR\jieba_dict"
+    File "..\..\bin\jieba_dict\*"
     SetOutPath $INSTDIR
 
     CreateShortcut "$SMPROGRAMS\${INFO_PRODUCTNAME}.lnk" "$INSTDIR\${PRODUCT_EXECUTABLE}"

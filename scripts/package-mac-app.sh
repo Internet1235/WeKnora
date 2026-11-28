@@ -89,6 +89,7 @@ fi
 if [ -d config ]; then
     cp -r config/* "${RESOURCES_DIR}/config/"
 fi
+go run ./scripts/copy-jieba-dict "${RESOURCES_DIR}/jieba_dict"
 if [ -d web ]; then
     cp -r web "${RESOURCES_DIR}/"
 fi

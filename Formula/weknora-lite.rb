@@ -28,6 +28,7 @@ class WeknoraLite < Formula
 
   def install
     libexec.install "WeKnora-lite"
+    libexec.install "jieba_dict" if File.directory?("jieba_dict")
     pkgshare.install "web" if File.directory?("web")
     pkgshare.install "config" if File.directory?("config")
     pkgshare.install ".env.lite.example"

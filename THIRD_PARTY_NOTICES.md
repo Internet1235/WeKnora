@@ -52,6 +52,13 @@ Windows installers place them next to the installed executable.
   implementation; the upstream Go converter, `liuzl/da`, and GPL-licensed
   `cedar-go` code are not included.
 
+## Jieba dictionary data
+
+Lite binary distributions include the five runtime dictionaries from the
+`deps/cppjieba/dict` directory in the selected `github.com/yanyiwu/gojieba`
+module. The files are unmodified and distributed with cppjieba's MIT license
+in `jieba_dict/LICENSE`.
+
 ## Goldmark
 
 - Component: `github.com/yuin/goldmark`, version `v1.8.2`.
@@ -64,7 +71,7 @@ Windows installers place them next to the installed executable.
 
 The Windows installer template in `cmd/desktop/build/windows/installer/project.nsi`
 is based on Wails v2.12.0's MIT-licensed default template, with local changes to
-install this notice/source bundle. Its license and copyright are reproduced in
+install this notice/source bundle and the Jieba dictionaries. Its license and copyright are reproduced in
 [`licenses/Wails-MIT.txt`](licenses/Wails-MIT.txt).
 
 `cbindgen` 0.29.4 (MPL-2.0) generates the AnyDoc C ABI header during the Rust
