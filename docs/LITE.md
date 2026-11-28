@@ -23,4 +23,6 @@ Lite 面向希望快速在本地使用、部署尽量简单的场景；标准版
 - 不再用 `.env` 做补充：`.env.lite` 是 Lite 唯一的文件配置来源，避免标准版模板里的 `REDIS_ADDR`、Langfuse 凭据等变量意外切走 Lite 的内存队列或打开链路追踪。
 - 如需指定其他文件，可设置 `ENV_FILE` 环境变量（标准版同样生效）。
 - 命令行或服务管理器中已经设置的环境变量优先于配置文件。
+- Lite 命令行发行包中的 `jieba_dict` 目录应保留在可执行文件旁；macOS 桌面应用将词典放在 `Contents/Resources/jieba_dict`。如需自定义词典，请在启动进程前设置 `JIEBA_DICT_DIR`，不要只依赖程序自动加载的 `.env.lite`。
+- 如果旧版 v0.9.1 报错找不到 `/home/runner/.../jieba.dict.utf8`，无需创建该路径。将 `gojieba v1.4.7` 的 `deps/cppjieba/dict` 复制到安装目录并命名为 `jieba_dict`，然后在安装目录运行 `JIEBA_DICT_DIR="$PWD/jieba_dict" ./WeKnora-lite`。
 - 写在 `.env.lite` 里的 `LOG_LEVEL` / `LOG_PATH` 会生效（加载后会重新应用日志配置）。

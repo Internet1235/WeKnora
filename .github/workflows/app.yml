@@ -39,6 +39,7 @@ on:
       - "scripts/*license*.sh"
       - "scripts/git-hooks/**"
       - "scripts/test-git-hooks.sh"
+      - "scripts/test-jieba-bundle.sh"
       - "cmd/desktop/build/windows/installer/project.nsi"
       - ".github/workflows/app.yml"
   pull_request:
@@ -75,6 +76,7 @@ on:
       - "scripts/*license*.sh"
       - "scripts/git-hooks/**"
       - "scripts/test-git-hooks.sh"
+      - "scripts/test-jieba-bundle.sh"
       - "cmd/desktop/build/windows/installer/project.nsi"
       - ".github/workflows/app.yml"
   workflow_dispatch:
@@ -243,6 +245,9 @@ jobs:
           for pkg in $(GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go list ./internal/localsandbox/...); do
             GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go test -c "$pkg" -o /dev/null
           done
+
+      - name: Test relocated Lite tokenizer
+        run: bash ./scripts/test-jieba-bundle.sh
 
       - name: Lite mode end-to-end smoke test
         run: go test -v -race -tags sqlite_fts5 -count=1 ./tests/lite_smoke/...

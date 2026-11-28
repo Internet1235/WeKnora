@@ -74,6 +74,7 @@ if [ -d web ] && [ -f web/index.html ]; then
 fi
 cp .env.lite.example "${DIST_DIR}/"
 cp docs/LITE.md "${DIST_DIR}/README.md"
+GOOS="$(go env GOHOSTOS)" GOARCH="$(go env GOHOSTARCH)" go run ./scripts/copy-jieba-dict "${DIST_DIR}/jieba_dict"
 if [ -d config ]; then
     cp -r config "${DIST_DIR}/config"
 fi

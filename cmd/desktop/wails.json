@@ -5,6 +5,9 @@
   "frontend:dir": "../../frontend",
   "wailsjsdir": "../../frontend/src",
   "build:tags": "desktop",
+  "postBuildHooks": {
+    "windows/*": "go run ../../../../scripts/copy-jieba-dict jieba_dict"
+  },
   "author": {
     "name": "WeKnora Team",
     "email": ""
