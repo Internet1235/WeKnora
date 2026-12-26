@@ -60,12 +60,6 @@ jobs:
           - os: ubuntu-22.04-arm
             goos: linux
             goarch: arm64
-          - os: macos-14
-            goos: darwin
-            goarch: amd64
-          - os: macos-14
-            goos: darwin
-            goarch: arm64
     runs-on: ${{ matrix.os }}
     env:
       CGO_ENABLED: 1
